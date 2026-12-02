@@ -202,6 +202,18 @@ if command -v docker >/dev/null 2>&1; then
   sudo docker info --format 'Docker server: {{.ServerVersion}}' || true
 fi
 
+log 'Install nodejs (LTS) via nvm'
+NVM_VERSION=$(curl -fsSL https://api.github.com/repos/nvm-sh/nvm/releases/latest | jq -er '.tag_name') &&
+curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh" | bash
+
+export NVM_DIR="$HOME/.nvm"
+source "$NVM_DIR/nvm.sh"
+
+# 最新のNode.js
+nvm install node
+nvm alias default node
+
+
 log 'Post-install configuration checklist'
 cat <<'NEXT'
 
